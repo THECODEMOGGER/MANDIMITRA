@@ -1,0 +1,1 @@
+"""MandiMitra backend package."""
