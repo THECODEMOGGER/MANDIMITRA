@@ -134,7 +134,7 @@ def _try_llm_summary(prompt_text: str) -> str | None:
 
             client = genai.Client(api_key=gemini_key)
             resp = client.models.generate_content(
-                model="gemini-2.0-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt_text,
             )
             if resp and resp.text:

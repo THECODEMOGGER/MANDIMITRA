@@ -5,6 +5,9 @@ from __future__ import annotations
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from src.analytics import compare_markets, get_forecast, get_prices
 from src.data_loader import load_mandi_data
@@ -461,7 +464,7 @@ hindi_text, summary_engine = generate_hindi_summary(
     price_stats=price_stats,
     comparison_df=comparison_df,
     forecast_result=forecast_result,
-    use_llm_if_available=False,
+    use_llm_if_available=True,
 )
 
 # ---------------------------------------------------------------------------
@@ -830,7 +833,7 @@ st.markdown(
     """
     <div class="footer-box">
         <div class="footer-credits">
-            🌾 MandiMitra (मंडी मित्र) • Built for AI Expo 2026, Galgotias University • Team: Tanmay Agarwal, Nancy Kushwaha &amp; Pushkar Kumar Gupta
+            🌾 MandiMitra (मंडी मित्र) • Built for AI Expo 2026, Galgotias University • Team: Tanmay Agarwal, Nancy Kushwaha, Khushi Garg &amp; Pushkar Kumar Gupta
         </div>
         <div style="margin-bottom: 0.35rem; font-weight: 600; color: #1E4D2B;">
             © 2026 Tanmay Agarwal. All Rights Reserved. | By using this site, you agree to the Terms &amp; Conditions above.
