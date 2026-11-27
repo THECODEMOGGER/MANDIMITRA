@@ -812,13 +812,28 @@ with row2_col2:
         )
 
 # ---------------------------------------------------------------------------
-# Footer & Limitations Disclaimer
+# Footer, Terms & Conditions, and Copyright Notice
 # ---------------------------------------------------------------------------
+with st.expander("📜 Terms & Conditions & Copyright Notice / नियम, शर्तें और कॉपीराइट", expanded=False):
+    st.markdown(
+        """
+        **Copyright © 2026 Tanmay Agarwal. All Rights Reserved.**
+
+        1. **Ownership:** The MandiMitra (मंडी मित्र) software, user interface, analytics code, and original content are owned by **Tanmay Agarwal**. Unauthorized commercial use, reproduction, or redistribution without prior written permission is prohibited.
+        2. **Decision Support Only (No Price Guarantee):** All historical trends, mandi comparisons, and 7-day ML forecasts are statistical estimates intended solely for informational and decision-support purposes (`यह केवल अनुमान है — निर्णय सहायता के लिए`). They are **not** guaranteed market prices.
+        3. **Excluded Costs & Quality Variations:** Displayed wholesale modal prices (`₹/quintal`) are based on AGMARKNET / `data.gov.in` formats (or offline demonstration seed data) and exclude transport charges, mandi fees/commissions, weighing charges, and crop quality/grade differences.
+        4. **Limitation of Liability:** Farmers and users should independently confirm live auction prices at their local mandi prior to selling. Tanmay Agarwal and the project team are not responsible for any financial loss or market variation resulting from the use of this platform.
+        """
+    )
+
 st.markdown(
     """
     <div class="footer-box">
         <div class="footer-credits">
-            🌾 MandiMitra (मंडी मित्र) • Built by Tanmay Agarwal, Nancy Kushwaha &amp; Pushkar Kumar Gupta • AI Expo 2026, Galgotias University
+            🌾 MandiMitra (मंडी मित्र) • Built for AI Expo 2026, Galgotias University • Team: Tanmay Agarwal, Nancy Kushwaha &amp; Pushkar Kumar Gupta
+        </div>
+        <div style="margin-bottom: 0.35rem; font-weight: 600; color: #1E4D2B;">
+            © 2026 Tanmay Agarwal. All Rights Reserved. | By using this site, you agree to the Terms &amp; Conditions above.
         </div>
         <b>Limitations &amp; Important Disclaimers:</b>
         <ul style="margin: 0.3rem 0 0 1.1rem; padding: 0;">
