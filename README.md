@@ -184,3 +184,4 @@ Developed for **AI Expo 2026 — Galgotias University**:
 - **Tanmay Agarwal** *(Copyright Owner & Lead Developer)*
 - **Nancy Kushwaha**
 - **Pushkar Kumar Gupta**
+- **Khushi Garg**
