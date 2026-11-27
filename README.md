@@ -96,3 +96,92 @@ flowchart LR
     E --> H
     F --> H
     G --> H
+```
+
+### Repository Directory Structure
+
+```text
+mandimitra/
+├── app.py                          # Streamlit two-zone bilingual dashboard & Terms UI
+├── requirements.txt                # Python dependencies
+├── .streamlit/
+│   └── config.toml                 # Forced light-mode agricultural color theme
+├── assets/
+│   ├── dashboard_overview.png      # Main dashboard screenshot
+│   └── forecast_and_hindi.png      # Forecast & Hindi summary screenshot
+├── data/
+│   └── processed/
+│       └── mandi_prices.csv        # Auto-generated seed data or official AGMARKNET CSV
+└── src/
+    ├── __init__.py
+    ├── data_loader.py              # CSV ingestion, cleaning & realistic seed generator
+    ├── analytics.py                # Core decoupled functions: get_prices, compare_markets, get_forecast
+    └── hindi_summary.py            # Offline Hindi summary generator + optional LLM integration
+```
+
+---
+
+## 🧠 Machine Learning Pipeline
+
+Implemented inside `src/analytics.py` using `scikit-learn`:
+- **Feature Engineering (Zero Target Leakage):** Creates `lag_1` (yesterday's modal price), `lag_7` (last week's modal price), `rolling_mean_7` (7-day trailing average), and `month` (seasonal index).
+- **Strict Chronological Split:** First **80%** of dates are used for training and the most recent **20%** are reserved for testing—no random shuffling.
+- **Baseline Benchmarking:** Compares **Linear Regression** Test MAE against a **Naive Baseline** (`next week price = today's price`) and displays both metrics openly inside the UI's expandable transparency panel.
+- **Uncertainty Quantification:** Produces a 7-day iterative forecast wrapped in a shaded `± MAE` confidence band.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python **3.10+**
+
+### Installation & Local Run
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/THECODEMOGGER/mandimitra.git](https://github.com/THECODEMOGGER/mandimitra.git)
+   cd mandimitra
+   ```
+2. **Install dependencies:**
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+3. **Launch the Streamlit app:**
+   ```bash
+   python -m streamlit run app.py
+   ```
+4. Open **`http://localhost:8501`** in your browser.
+   - On first run, `data/processed/mandi_prices.csv` is generated automatically for immediate offline testing.
+   - To analyze live government figures, upload any **AGMARKNET / data.gov.in** CSV through the sidebar uploader.
+
+---
+
+## 🗺️ Future Development Roadmap
+
+- [ ] **Automated Live AGMARKNET Sync:** Scheduled daily ETL pipeline using the `data.gov.in` API to refresh prices automatically across all Indian states and 50+ commodities.
+- [ ] **Transport Cost & Net Profit Calculator:** Integrate road distance, diesel/truck fare, and mandi commission fees so farmers see **net take-home profit**, not just gross modal price.
+- [ ] **Voice-First Hindi & Regional Language Support:** Add speech-to-text input and audio readout in Hindi, Bhojpuri, Maithili, Punjabi, and Marathi for low-literacy accessibility.
+- [ ] **WhatsApp & SMS Price Alerts:** Deliver daily morning mandi rate summaries and price-spike alerts directly to feature phones and WhatsApp without needing a web browser.
+- [ ] **Weather & Arrival Volume Forecasting:** Upgrade the ML pipeline to Gradient Boosting / Prophet models incorporating IMD rainfall forecasts, festive demand spikes, and daily mandi arrival tonnage.
+- [ ] **Cold-Storage Hold vs. Sell Advisory:** Recommend whether holding perishable crops (like potato or onion) in cold storage beats selling immediately after factoring in storage rent.
+
+---
+
+## 📜 Terms & Conditions and Copyright
+
+**Copyright © 2026 Tanmay Agarwal. All Rights Reserved.**
+
+1. **Ownership & Intellectual Property:** All source code, dashboard design, branding, and documentation for **MandiMitra (मंडी मित्र)** are the intellectual property of **Tanmay Agarwal**. Unauthorized copying, commercial redistribution, or claiming authorship without prior written permission from the copyright owner is prohibited.
+2. **Informational & Decision-Support Use Only:** All crop prices, market comparisons, and 7-day ML forecasts displayed by MandiMitra are provided strictly for educational and decision-support purposes. They do **not** constitute financial, trading, or price guarantees.
+3. **Data Limitations:** Wholesale modal prices sourced from AGMARKNET / `data.gov.in` (or offline demonstration datasets) do not include transportation costs, mandi commissions, weighing fees, or crop grade variations. Users must verify live auction rates at their local mandi before making selling decisions.
+4. **No Liability:** The copyright owner and project contributors shall not be held liable for any financial loss, market fluctuation, or trading decision made based on information shown in this application.
+
+---
+
+## 👥 Project Contributors
+
+Developed for **AI Expo 2026 — Galgotias University**:
+- **Tanmay Agarwal** *(Copyright Owner & Lead Developer)*
+- **Nancy Kushwaha**
+- **Pushkar Kumar Gupta**
+- **Khushi Garg**
