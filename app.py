@@ -893,6 +893,73 @@ st.markdown(
             gap: 0.9rem;
         }}
     }}
+    /* Match the ⋯ Theme Button to Every Active Theme */
+    div[data-testid="stPopover"] button,
+    button[data-testid="stPopoverButton"],
+    .stPopover button,
+    .st-key-brand_header button {{
+        background: {t['surface_input']} !important;
+        background-color: {t['surface_input']} !important;
+        border: 1px solid {t['border_strong']} !important;
+        color: {t['text_primary']} !important;
+        border-radius: 10px !important;
+        min-height: 40px !important;
+        min-width: 44px !important;
+        padding: 0 0.7rem !important;
+        box-shadow: none !important;
+    }}
+    div[data-testid="stPopover"] button:hover,
+    button[data-testid="stPopoverButton"]:hover,
+    .st-key-brand_header button:hover {{
+        background: {t['surface_input_hover']} !important;
+        background-color: {t['surface_input_hover']} !important;
+        border-color: {t['accent_border']} !important;
+    }}
+    div[data-testid="stPopover"] button p,
+    div[data-testid="stPopover"] button span,
+    button[data-testid="stPopoverButton"] p,
+    button[data-testid="stPopoverButton"] span {{
+        color: {t['text_primary']} !important;
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+    }}
+    div[data-testid="stPopover"] button svg,
+    button[data-testid="stPopoverButton"] svg {{
+        display: none !important;
+    }}
+
+    /* Match Crop / State / Mandi / Timeframe Selectboxes to Every Active Theme */
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    .stSelectbox div[data-baseweb="select"] > div {{
+        background: {t['surface_input']} !important;
+        background-color: {t['surface_input']} !important;
+        border: 1px solid {t['border_strong']} !important;
+        color: {t['text_primary']} !important;
+        border-radius: 11px !important;
+    }}
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div > div,
+    .stSelectbox div[data-baseweb="select"] > div > div {{
+        background: transparent !important;
+        background-color: transparent !important;
+        color: {t['text_primary']} !important;
+    }}
+    [data-testid="stSelectbox"] div[data-baseweb="select"] *,
+    .stSelectbox div[data-baseweb="select"] * {{
+        color: {t['text_primary']} !important;
+    }}
+    [data-testid="stSelectbox"] div[data-baseweb="select"] svg,
+    .stSelectbox div[data-baseweb="select"] svg {{
+        fill: {t['text_secondary']} !important;
+        color: {t['text_secondary']} !important;
+    }}
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    div[role="listbox"],
+    ul[data-baseweb="menu"] {{
+        background-color: {t['surface_elevated']} !important;
+        color: {t['text_primary']} !important;
+    }}
     </style>
     """,
     unsafe_allow_html=True,
