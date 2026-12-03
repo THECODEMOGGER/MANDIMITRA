@@ -1542,7 +1542,7 @@ st.markdown(
                 <div class="legal-tagline">AI-Powered Agricultural Market Price Intelligence • Active Source: {data_source_label}</div>
             </div>
             <div class="legal-team">
-                <div><b>Built by</b> Tanmay Agarwal, Nancy Kushwaha, Khushi Garg &amp; Pushkar Kumar Gupta</div>
+                <div><b>Built by</b> Tanmay Agarwal</div>
                 <div style="color:{t['text_muted']}; margin-top:0.15rem;">Galgotias University • Greater Noida, India</div>
             </div>
         </div>
